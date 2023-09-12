@@ -1,0 +1,30 @@
+groups:
+  - name: anomaly_alerts
+    interval: 60s
+    rules:
+      - alert: AnomalyDetected
+        expr: anomaly_score > 0.7
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Anomaly detected in metrics"
+          description: "Anomaly score is {{ $value }} for {{ $labels.metric_name }}"
+
+      - alert: HighResponseTime
+        expr: http_request_duration_seconds{quantile="0.99"} > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High response time detected"
+          description: "99th percentile response time is {{ $value }}s"
+
+      - alert: HighErrorRate
+        expr: rate(http_requests_total{status=~"5.."}[5m]) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High error rate detected"
+          description: "Error rate is {{ $value }} requests/sec"
