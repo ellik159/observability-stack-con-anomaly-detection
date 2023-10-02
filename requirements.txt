@@ -1,0 +1,21 @@
+prometheus-client
+fastapi
+uvicorn[standard]
+numpy
+scikit-learn
+pandas
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-instrumentation-fastapi
+opentelemetry-exporter-jaeger
+requests
+python-json-logger
+pydantic
+pydantic-settings
+aiohttp
+psutil
+deprecated
+# for testing
+pytest
+pytest-asyncio
+httpx
