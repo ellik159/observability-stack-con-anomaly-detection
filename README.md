@@ -19,6 +19,7 @@ docker-compose up -d
 
 # run the demo app
 python src/main.py
+# might need to install docker first
 ```
 
 Then open:
