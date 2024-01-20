@@ -94,6 +94,34 @@ This was harder than expected - getting the tracing context to propagate correct
 
 The log correlation works by injecting trace IDs into log records, then you can search Jaeger by trace ID from logs or vice versa. Config has a hardcoded prometheus URL that should probably be in settings.
 
+## DevOps Setup
+
+This project includes a complete CI/CD pipeline and Kubernetes deployment configuration:
+
+### CI/CD Pipeline (GitHub Actions)
+- **Multi-stage testing**: Python 3.9, 3.10, 3.11
+- **Security scanning**: Bandit for code, Trivy for containers
+- **Docker builds**: Multi-stage builds with caching
+- **Preview deployments**: For pull requests
+- **Notifications**: Slack integration
+
+### Kubernetes Deployment
+- **Deployment**: 3 replicas with rolling updates
+- **Auto-scaling**: HPA based on CPU/Memory
+- **Service**: ClusterIP with proper selectors
+- **ConfigMaps**: Externalized configuration
+- **Probes**: Liveness and readiness checks
+
+### Docker
+- **Multi-stage build**: Smaller final image
+- **Non-root user**: Security best practices
+- **Health checks**: Automatic container monitoring
+
+To deploy to Kubernetes:
+```bash
+kubectl apply -f k8s/
+```
+
 ## License
 
 MIT
